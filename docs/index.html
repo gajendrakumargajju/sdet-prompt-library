@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Engineering for SDETs — Interactive Learning Note &amp; Playbook</title>
+  <meta name="description" content="Practical, interactive Prompt Engineering learning guide and 12-prompt playbook for SDETs covering UI/API automation, flaky test RCA, PR reviews, performance, and LLM evals." />
+  <meta property="og:title" content="Prompt Engineering for SDETs — Interactive Playbook" />
+  <meta property="og:description" content="R-C-T-C-F formula, 7 QA prompting techniques, 12 customizable copy-paste SDET prompts, team system prompt builder, and 4-week roadmap." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#top" class="brand">
+        <span class="brand-icon">&gt;_</span>
+        <span>SDET Prompt Playbook</span>
+        <span class="brand-badge">Learning Note</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <button class="quick-search-btn" id="quickSearchBtn" title="Search prompts (press /)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="search-label">Search 12 prompts...</span>
+        <span class="kbd">/</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme">
+        <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Playbook navigation">
+      <div class="sidebar-group-title">Foundations</div>
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#formula"><span>1. R-C-T-C-F Formula</span><span class="nav-pill">5</span></a></li>
+        <li><a class="nav-link" href="#techniques"><span>2. Core Techniques</span><span class="nav-pill">7</span></a></li>
+      </ul>
+
+      <div class="sidebar-group-title">Prompt Playbook</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#prompts"><span>3. 12 SDET Prompts</span><span class="nav-pill">12</span></a></li>
+        <li><a class="nav-link" href="#phrases"><span>4. Power Phrases</span><span class="nav-pill">8</span></a></li>
+        <li><a class="nav-link" href="#team-prompt"><span>5. Team System Prompt</span><span class="nav-pill">Live</span></a></li>
+      </ul>
+
+      <div class="sidebar-group-title">Practice &amp; Rigor</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#checklists"><span>6. Security &amp; QA Checks</span><span class="nav-pill">8</span></a></li>
+        <li><a class="nav-link" href="#roadmap"><span>7. 4-Week Roadmap</span><span class="nav-pill">4w</span></a></li>
+      </ul>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Your Learning Progress</div>
+        <p>Track checklists &amp; weekly practice right in your browser.</p>
+        <div class="mini-progress-track">
+          <div class="mini-progress-fill" id="globalProgressFill"></div>
+        </div>
+        <div class="mini-progress-label" id="globalProgressLabel">0 / 12 completed</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          Specification Engineering for Modern QA &amp; Test Automation
+        </div>
+        <h1>Prompt Engineering for SDETs</h1>
+        <p class="hero-subtitle">
+          Prompt engineering isn't memorizing magic words—it's <strong>specification engineering</strong>.
+          Just as ambiguous requirements create flaky tests, vague prompts produce brittle selectors and shallow checks.
+          Use this interactive playbook to design, customize, and copy production-grade QA prompts.
+        </p>
+        <div class="hero-actions">
+          <a href="#prompts" class="btn btn-primary">Explore 12 SDET Prompts</a>
+          <a href="#team-prompt" class="btn btn-secondary">Build Team System Prompt</a>
+          <button class="btn btn-ghost" id="heroCopyFormulaBtn">Copy R-C-T-C-F Template</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">12</span>
+            <span class="stat-label">Lifecycle Prompts</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">7</span>
+            <span class="stat-label">Core QA Techniques</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">1-Click</span>
+            <span class="stat-label">Placeholder Filler &amp; Copy</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">4 Weeks</span>
+            <span class="stat-label">Hands-On Practice Plan</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stack Preference Selector -->
+      <div class="stack-bar" aria-label="Preferred automation stack">
+        <div class="stack-bar-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Default Stack (auto-fills customizer &amp; team prompt):</span>
+        </div>
+        <div class="stack-pills" id="stackPills">
+          <button class="pill-btn active" data-stack="playwright-ts">Playwright + TS</button>
+          <button class="pill-btn" data-stack="selenium-java">Selenium + Java</button>
+          <button class="pill-btn" data-stack="cypress-ts">Cypress + TS</button>
+          <button class="pill-btn" data-stack="pytest-python">Pytest + Python</button>
+          <button class="pill-btn" data-stack="restassured-java">REST Assured + Java</button>
+        </div>
+      </div>
+
+      <!-- SECTION 1: Formula & Weak vs Strong -->
+      <section class="section" id="formula">
+        <div class="section-header">
+          <div class="section-eyebrow">Section 01 · Foundations</div>
+          <h2 class="section-title">The SDET Prompt Formula (R-C-T-C-F)</h2>
+          <p class="section-desc">
+            Every reliable engineering prompt combines five building blocks. Click any block below to highlight exactly where it appears in the strong prompt.
+          </p>
+        </div>
+
+        <div class="formula-grid" id="formulaGrid">
+          <div class="formula-card" data-part="role" tabindex="0" role="button">
+            <div class="formula-letter">R</div>
+            <h3>Role</h3>
+            <p>Sets seniority, specialization, and engineering standards.</p>
+          </div>
+          <div class="formula-card" data-part="context" tabindex="0" role="button">
+            <div class="formula-letter">C</div>
+            <h3>Context</h3>
+            <p>Real HTML, OpenAPI spec, existing fixtures, or CI stack trace.</p>
+          </div>
+          <div class="formula-card" data-part="task" tabindex="0" role="button">
+            <div class="formula-letter">T</div>
+            <h3>Task</h3>
+            <p>Exact scope, edge cases, and test layers to produce.</p>
+          </div>
+          <div class="formula-card" data-part="constraints" tabindex="0" role="button">
+            <div class="formula-letter">C</div>
+            <h3>Constraints</h3>
+            <p>Locator hierarchy, zero sleeps, parallel isolation, no guessing.</p>
+          </div>
+          <div class="formula-card" data-part="format" tabindex="0" role="button">
+            <div class="formula-letter">F</div>
+            <h3>Format</h3>
+            <p>Markdown matrix, Gherkin, JSON schema, or runnable code.</p>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-head weak">
+              <span>Weak Prompt</span>
+              <span>Avoid</span>
+            </div>
+            <div class="compare-body">
+              <div class="prompt-code-box">Write Playwright tests for a checkout page.</div>
+              <ul class="weak-list">
+                <li><strong>Hallucinates selectors:</strong> Invents fake CSS/XPaths that fail immediately.</li>
+                <li><strong>Shallow coverage:</strong> Tests only the happy path; misses promo, card, and inventory edge cases.</li>
+                <li><strong>Flaky habits:</strong> Adds hard waits like <code>waitForTimeout</code>.</li>
+                <li><strong>Ignores your repo:</strong> Doesn't match your POM or fixture conventions.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-card">
+            <div class="compare-head strong">
+              <span>Strong Prompt (Interactive Anatomy)</span>
+              <button class="btn btn-sm btn-secondary" id="copyStrongExampleBtn">Copy Example</button>
+            </div>
+            <div class="compare-body">
+              <div class="anatomy-controls" id="anatomyControls">
+                <button class="anatomy-chip active" data-part="all">Highlight All</button>
+                <button class="anatomy-chip" data-part="role">Role</button>
+                <button class="anatomy-chip" data-part="context">Context</button>
+                <button class="anatomy-chip" data-part="task">Task</button>
+                <button class="anatomy-chip" data-part="constraints">Constraints</button>
+                <button class="anatomy-chip" data-part="format">Format</button>
+              </div>
+              <div class="prompt-code-box anatomy-box" id="anatomyBox" data-highlight="all"><span class="anatomy-seg" data-part="role">Role: Principal SDET specializing in Playwright (TypeScript) and Page Object Model.</span><span class="anatomy-seg" data-part="context">Context:
+- Below is the actual HTML of our checkout form and our existing `BasePage.ts` + `authFixture.ts`.
+- Tech stack: Playwright v1.48+, TypeScript, parallel workers = 4.
+[Paste HTML + existing fixture/helper]</span><span class="anatomy-seg" data-part="task">Task:
+1. List test scenarios covering happy path, promo code edge cases, expired/declined card handling, inventory change mid-checkout, and empty/invalid shipping fields.
+2. Implement `CheckoutPage.ts` and `checkout.spec.ts` for the P0 scenarios only.</span><span class="anatomy-seg" data-part="constraints">Constraints:
+- Locator priority: getByRole &gt; getByLabel &gt; getByTestId &gt; stable CSS. Never use XPath or nth-child.
+- Zero hard waits (no waitForTimeout). Use Playwright web-first assertions only.
+- Isolate test data per test so parallel runs never collide.
+- Mock only the third-party payment gateway webhook; do not mock internal validation logic.
+- If any copy/error text is missing from the HTML, insert `// TODO: verify exact UI text`.</span><span class="anatomy-seg" data-part="format">Format:
+1. Prioritized Markdown table of scenarios (ID, Type, Preconditions, Steps, Expected Result, Priority).
+2. Clean, runnable TypeScript code blocks with file paths.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 7 Techniques -->
+      <section class="section" id="techniques">
+        <div class="section-header">
+          <div class="section-eyebrow">Section 02 · Craft</div>
+          <h2 class="section-title">7 Core Prompting Techniques for SDETs</h2>
+          <p class="section-desc">
+            Combine prompt chaining with grounding, few-shot examples, and adversarial reviews to turn AI into a reliable automation partner.
+          </p>
+        </div>
+
+        <div class="chain-bar" aria-label="4-step prompt chaining pipeline">
+          <div class="chain-step">
+            <div class="chain-num">STEP 01 · ANALYZE</div>
+            <h4>Hunt Ambiguities</h4>
+            <p>Feed the PRD/story first to surface gaps &amp; risk areas.</p>
+          </div>
+          <div class="chain-step">
+            <div class="chain-num">STEP 02 · DESIGN</div>
+            <h4>Build Test Matrix</h4>
+            <p>Map BVA, EP, authz &amp; layers; review before coding.</p>
+          </div>
+          <div class="chain-step">
+            <div class="chain-num">STEP 03 · IMPLEMENT</div>
+            <h4>Generate P0/P1 Code</h4>
+            <p>Ground with real DOM/OpenAPI + 1 repo example.</p>
+          </div>
+          <div class="chain-step">
+            <div class="chain-num">STEP 04 · HARDEN</div>
+            <h4>Adversarial Critique</h4>
+            <p>Audit for false positives, flakiness &amp; parallel safety.</p>
+          </div>
+        </div>
+
+        <div class="techniques-grid" id="techniquesGrid"></div>
+      </section>
+
+      <!-- SECTION 3: 12 Copy-Paste Prompts -->
+      <section class="section" id="prompts">
+        <div class="section-header">
+          <div class="section-eyebrow">Section 03 · Playbook Library</div>
+          <h2 class="section-title">12 Best Prompts Across the SDET Lifecycle</h2>
+          <p class="section-desc">
+            Search, filter by QA stage, click <strong>Customize</strong> to fill in highlighted <code>[PLACEHOLDERS]</code>, or copy directly.
+          </p>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="promptSearch" class="search-input" placeholder="Search prompts by keyword (e.g. Playwright, flaky, OpenAPI, k6, Jira, evals)..." autocomplete="off" />
+              <button class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-pills" id="categoryFilters">
+              <button class="pill-btn active" data-cat="all">All (12)</button>
+              <button class="pill-btn" data-cat="design">Test Design</button>
+              <button class="pill-btn" data-cat="automation">UI &amp; API Code</button>
+              <button class="pill-btn" data-cat="debugging">Debug &amp; CI</button>
+              <button class="pill-btn" data-cat="workflow">Reviews &amp; Data</button>
+              <button class="pill-btn" data-cat="specialized">Perf &amp; AI Evals</button>
+            </div>
+            <div class="result-count" id="resultCount">Showing 12 of 12</div>
+          </div>
+        </div>
+
+        <div class="prompts-list" id="promptsList"></div>
+      </section>
+
+      <!-- SECTION 4: Power Phrases -->
+      <section class="section" id="phrases">
+        <div class="section-header">
+          <div class="section-eyebrow">Section 04 · Quick Modifiers</div>
+          <h2 class="section-title">SDET Power Phrases (Click to Copy)</h2>
+          <p class="section-desc">
+            Drop any of these single-line modifiers into your prompt to instantly raise determinism, test coverage, and code quality.
+          </p>
+        </div>
+        <div class="phrases-grid" id="phrasesGrid"></div>
+      </section>
+
+      <!-- SECTION 5: Interactive Team System Prompt Builder -->
+      <section class="section" id="team-prompt">
+        <div class="section-header">
+          <div class="section-eyebrow">Section 05 · Team Standardization</div>
+          <h2 class="section-title">Interactive Team System Prompt Builder</h2>
+          <p class="section-desc">
+            Configure your team's testing rules once and save them into your repository's AI instructions so every engineer gets consistent, flake-free test code.
+          </p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-panel">
+            <div class="form-group">
+              <label class="form-label" for="teamProject">Project Name</label>
+              <input class="form-control" id="teamProject" type="text" value="Payments &amp; Checkout Platform" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="teamUiStack">UI Automation Stack &amp; Folders</label>
+              <input class="form-control" id="teamUiStack" type="text" value="Playwright + TypeScript, Page Object Model in pages/, specs in tests/ui/" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="teamApiStack">API Automation Stack</label>
+              <input class="form-control" id="teamApiStack" type="text" value="Playwright APIRequestContext + Zod schema validation in tests/api/" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="teamCi">CI Execution Environment</label>
+              <input class="form-control" id="teamCi" type="text" value="GitHub Actions, Linux headless Chromium, 4 parallel workers" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="teamExtra">Extra Team Guardrail (Optional)</label>
+              <input class="form-control" id="teamExtra" type="text" placeholder="e.g., Tag smoke tests with @smoke; require Allure step labels" />
+            </div>
+          </div>
+
+          <div class="builder-panel">
+            <div class="builder-output-head">
+              <strong>Generated System Prompt</strong>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-sm btn-primary" id="copyTeamPromptBtn">Copy Prompt</button>
+                <button class="btn btn-sm btn-secondary" id="downloadTeamPromptBtn">Download .md</button>
+              </div>
+            </div>
+            <pre class="prompt-code-box" id="teamPromptOutput"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Checklists -->
+      <section class="section" id="checklists">
+        <div class="section-header">
+          <div class="section-eyebrow">Section 06 · Guardrails</div>
+          <h2 class="section-title">Security, Privacy &amp; Pre-Commit Checklists</h2>
+          <p class="section-desc">
+            Check off items as you review AI-assisted work. Progress saves automatically in your browser.
+          </p>
+        </div>
+
+        <div class="checklist-grid">
+          <div class="checklist-card">
+            <h3>Before Sending a Prompt</h3>
+            <p class="checklist-sub">Protect credentials, customer data, and production systems.</p>
+            <div class="check-items" id="privacyChecklist"></div>
+          </div>
+          <div class="checklist-card">
+            <h3>Before Committing AI-Generated Tests</h3>
+            <p class="checklist-sub">Verify reliability, mutation strength, and pyramid fit.</p>
+            <div class="check-items" id="qaChecklist"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: 4-Week Roadmap -->
+      <section class="section" id="roadmap">
+        <div class="section-header" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
+          <div>
+            <div class="section-eyebrow">Section 07 · Learning Plan</div>
+            <h2 class="section-title">4-Week Practice Roadmap</h2>
+            <p class="section-desc">Build real prompt-engineering muscle memory on your day-to-day QA tasks.</p>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="resetProgressBtn">Reset Progress</button>
+        </div>
+
+        <div class="roadmap-grid" id="roadmapGrid"></div>
+      </section>
+
+      <footer class="footer">
+        <div><strong>SDET Prompt Library</strong> · Open resource hosted on GitHub Pages</div>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <a href="https://github.com/gajendrakumargajju/sdet-prompt-library" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          <a href="#top">Back to top &uarr;</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Interactive Placeholder Customizer Modal -->
+  <div class="modal-backdrop" id="customizerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Customize Prompt</h3>
+          <div style="font-size:0.8rem; color:var(--text-muted);" id="modalSubtitle">Fill placeholders to generate a ready-to-paste prompt.</div>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close customizer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-fields" id="modalFields"></div>
+        <div>
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">Live Prompt Preview</div>
+          <pre class="prompt-code-box" id="modalPreview" style="max-height:52vh; overflow-y:auto;"></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-ghost" id="clearModalFieldsBtn">Clear Fields</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm btn-secondary" id="cancelModalBtn">Close</button>
+          <button class="btn btn-sm btn-primary" id="copyCustomizedBtn">Copy Customized Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
